@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torneo Deck Masters — Comunidad Lorcana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@400;500;600;700&family=Monoton&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0E08;
+    --void-2:#11160E;
+    --void-3:#1A2114;
+    --line:#2B3424;
+    --green:#43FF76;
+    --green-deep:#0C3D1E;
+    --violet:#9B4DFF;
+    --violet-deep:#2E1659;
+    --sulley-blue:#5AC0CB;
+    --gold:#FFC93C;
+    --gold-deep:#5C3D00;
+    --steel:#5B6B62;
+    --steel-deep:#1C2620;
+    --ice:#EFFBEF;
+    --muted:#93A38C;
+    --font-display:'Bungee', sans-serif;
+    --font-body:'Rajdhani', sans-serif;
+    --font-neon:'Monoton', cursive;
+    --randall:#5B3E8C;
+    --boo:#E8A0C8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--font-body); background:var(--void); color:var(--ice); line-height:1.6; font-weight:500;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; line-height:1.2; text-transform:uppercase; letter-spacing:.02em;}
+  p{margin:0;}
+  a{text-decoration:none; color:inherit;}
+  ul,ol{margin:0; padding:0; list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .scanlines{position:fixed; inset:0; z-index:999; pointer-events:none; mix-blend-mode:overlay; background-image:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 3px, rgba(67,255,118,0.04) 4px);}
+  .eyebrow{display:inline-block; font-family:var(--font-neon); font-size:2rem; letter-spacing:.04em; margin-bottom:8px;}
+  .eyebrow.c-green{color:var(--green); text-shadow:0 0 10px rgba(67,255,118,.7);}
+  .eyebrow.c-violet{color:var(--violet); text-shadow:0 0 10px rgba(155,77,255,.7);}
+
+  .hazard{height:16px; background-image:repeating-linear-gradient(135deg, var(--void) 0 16px, var(--green) 16px 32px);}
+
+  .cut{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);}
+  .cut-sm{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
+
+  .btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:.95rem; padding:14px 28px; cursor:pointer; border:none; transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--green); color:var(--green-deep); box-shadow:0 0 22px rgba(67,255,118,.45);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 0 32px rgba(67,255,118,.7);}
+  .btn-sm{padding:10px 20px; font-size:.8rem;}
+  .btn-ghost{background:transparent; color:var(--violet); border:2px solid var(--violet);}
+  .btn-ghost:hover{background:rgba(155,77,255,.12);}
+  .btn-card{display:block; width:100%; text-align:center; margin-top:20px; background:var(--ice); color:var(--void); font-size:.9rem; padding:13px 20px;}
+  .btn-card:hover{transform:translateY(-2px);}
+
+  /* nav */
+  .nav{position:sticky; top:0; z-index:50; background:rgba(10,14,8,0.92); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:.85rem; letter-spacing:.03em;}
+
+  /* hero */
+  .hero{position:relative; padding:72px 0 0; overflow:hidden;}
+  .hero-vines{position:absolute; inset:0; z-index:0; opacity:.45;}
+  .halftone{position:absolute; width:520px; height:320px; left:50%; top:30px; transform:translateX(-50%); background-image:radial-gradient(circle, rgba(67,255,118,.35) 1.5px, transparent 1.8px); background-size:7px 7px; opacity:.3; z-index:0; pointer-events:none;}
+  .hero-inner{position:relative; z-index:1; text-align:center; max-width:780px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:18px;}
+  .hero-inner h1{font-size:clamp(2.4rem,7vw,4.3rem); color:var(--ice); text-shadow:0 0 8px var(--green), 0 0 26px rgba(67,255,118,.55), 4px 4px 0 var(--violet-deep);}
+  .hero-sub{font-size:1.1rem; color:var(--muted); max-width:540px; font-weight:500;}
+  .meta-row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px; font-size:.95rem; color:var(--muted); margin-top:4px;}
+  .meta-row span{display:flex; align-items:center; gap:7px;}
+  .meta-row svg{width:18px; height:18px; stroke:var(--green); flex-shrink:0;}
+
+  .countdown{display:flex; gap:14px; margin-top:8px;}
+  .cd-chip{display:flex; flex-direction:column; align-items:center; justify-content:center; width:76px; height:76px; font-family:var(--font-display);}
+  .cd-chip span{font-size:1.6rem;}
+  .cd-chip label{font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; opacity:.85; margin-top:2px;}
+  .cd-green{background:var(--green); color:var(--green-deep);}
+  .cd-violet{background:var(--violet); color:#fff;}
+  .cd-gold{background:var(--gold); color:var(--gold-deep);}
+  .cd-outline{background:var(--void-2); color:var(--green); border:2px solid var(--green);}
+
+  .hero-ctas{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:10px;}
+
+  .sponsors{position:relative; z-index:1; margin-top:56px; padding:26px 0; border-top:1px solid var(--line); text-align:center;}
+  .sponsors-label{display:block; text-align:center; font-size:.8rem; color:var(--muted); margin-bottom:14px; letter-spacing:.04em; text-transform:uppercase;}
+  .sponsor-row{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:32px; max-width:560px; margin:0 auto;}
+  .sponsor-logo{display:block; width:auto; height:auto;}
+  .logo-tcg{max-height:50px; max-width:130px;}
+  .logo-arte9{max-height:50px; max-width:110px;}
+  .logo-rburger{max-height:80px; max-width:100px;}
+
+  /* format */
+  .format{background:var(--void-3); padding:80px 0 90px;}
+  .format-note{text-align:center; margin:-24px auto 36px; color:var(--muted); font-size:.95rem; font-weight:600;}
+  .format-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:820px; margin:0 auto;}
+  .format-day{padding:30px 32px;}
+  .format-date{display:inline-block; font-family:var(--font-display); font-size:.7rem; letter-spacing:.04em; padding:6px 14px; margin-bottom:10px;}
+  .format-day h3{font-size:1.5rem; margin-bottom:18px;}
+  .format-day ul{display:flex; flex-direction:column; gap:10px; font-size:.95rem; font-weight:600;}
+  .format-day ul li{display:flex; gap:9px; align-items:flex-start;}
+  .format-day ul li svg{width:17px; height:17px; flex-shrink:0; margin-top:3px; stroke:currentColor;}
+  .fd-green{background:var(--green); color:var(--green-deep);}
+  .fd-green .format-date{background:var(--green-deep); color:var(--green);}
+  .fd-violet{background:var(--violet); color:#fff;}
+  .fd-violet .format-date{background:rgba(0,0,0,.25); color:#fff;}
+
+
+  /* prizes */
+  .prizes{background:var(--void-2); padding:80px 0 90px;}
+  .section-head{text-align:center; max-width:560px; margin:0 auto 44px;}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.5rem); color:var(--ice);}
+  .prize-tag{display:inline-block; font-family:var(--font-display); font-size:.7rem; letter-spacing:.04em; padding:6px 14px; margin-bottom:10px;}
+  .prize-tier{padding:30px 34px; margin-bottom:20px;}
+  .tier-head{margin-bottom:4px;}
+  .prize-tier h3{font-size:1.6rem;}
+  .tier-gold{background:var(--gold); color:var(--gold-deep);}
+  .tier-gold .prize-tag{background:var(--gold-deep); color:var(--gold);}
+  .tier-violet{background:var(--violet); color:#fff;}
+  .tier-violet .prize-tag{background:rgba(0,0,0,.25); color:#fff;}
+  .prize-others{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .prize-card{padding:24px; display:flex; flex-direction:column; gap:6px;}
+  .prize-card h3{font-size:1.1rem;}
+  .pc-green{background:var(--green); color:var(--green-deep);}
+  .pc-steel{background:var(--sulley-blue); color:var(--violet-deep);}
+  .pc-muted{background:var(--void-3); color:var(--muted); border:1px solid var(--line);}
+  .loot-row{display:flex; gap:1px; flex-wrap:wrap; margin-top:16px; justify-content:space-between;}
+  .pc-steel .loot-row, .pc-muted .loot-row{justify-content:center; gap:40px;}
+  .loot-item{display:flex; flex-direction:column; align-items:center; gap:6px; width:82px;}
+  .loot-thumb{position:relative; width:82px; height:82px; border:2px dashed currentColor; opacity:.9; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .loot-thumb svg{width:28px; height:28px; stroke:currentColor;}
+  .loot-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  img[alt="Sobres Set 13"]{object-fit:contain;}
+  .loot-thumb:has(img[alt="Sobres Set 13"]){width:135px; height:135px;}
+  .loot-item:has(img[alt="Sobres Set 13"]){width:135px;}
+  .pc-steel .loot-thumb:has(img[alt="Tapete exclusivo"]){width:135px; height:135px;}
+  .pc-steel .loot-item:has(img[alt="Tapete exclusivo"]){width:135px;}
+  .tier-gold .loot-item, .tier-violet .loot-item{width:200px;}
+  .tier-gold .loot-thumb, .tier-violet .loot-thumb{width:200px; height:200px;}
+  .tier-gold .loot-thumb svg, .tier-violet .loot-thumb svg{width:40px; height:40px;}
+  .loot-qty{position:absolute; bottom:-7px; right:-7px; background:var(--void); color:var(--ice); border:1px solid currentColor; font-family:var(--font-display); font-size:.9rem; padding:2px 6px; line-height:1;}
+  .loot-label{font-size:.9rem; text-align:center; font-weight:600; opacity:.9; line-height:1.2;}
+  .prize-disclaimer{text-align:center; max-width:520px; margin:28px auto 0; font-size:.85rem; color:var(--muted); font-weight:600;}
+  .raffles{background:var(--void-2); padding:80px 0 90px;}
+  .raffle-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1080px; margin:0 auto;}
+  .raffle-card{padding:30px 32px;}
+  .raffle-icon{width:46px; height:46px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .raffle-icon svg{width:100%; height:100%; stroke:currentColor;}
+  .raffle-card h3{font-size:1.4rem; margin-bottom:10px;}
+  .raffle-card p{font-size:.95rem; font-weight:600; line-height:1.5;}
+  .rf-gold{background:var(--gold); color:var(--gold-deep);}
+  .rf-violet{background:var(--violet); color:#fff;}
+  .rf-green{background:var(--green); color:var(--green-deep);}
+  .eyebrow.c-violet{color:var(--violet);}
+
+  /* join */
+  .join{background:var(--void-3); padding:80px 0;}
+  .steps{display:flex; flex-direction:column; gap:26px; max-width:680px; margin:0 auto;}
+  .steps li{display:flex; gap:18px; align-items:flex-start;}
+  .step-num{flex-shrink:0; width:42px; height:42px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1rem;}
+  .steps h4{font-size:1rem; margin-bottom:4px; color:var(--ice);}
+  .steps p{font-size:.95rem; color:var(--muted); font-weight:500;}
+
+  /* tickets */
+  .tickets{background:var(--void-2); padding:80px 0 90px;}
+  .ticket-grid{display:grid; grid-template-columns:repeat(4, minmax(240px, 1fr)); gap:22px; max-width:1300px; margin:0 auto;}
+  .ticket-card{position:relative; padding:42px 34px; display:flex; flex-direction:column;}
+  .ticket-card.featured{transform:translateY(-10px);}
+  .ticket-card h3{font-size:1.5rem;}
+  .ticket-tag{font-size:.88rem; opacity:.85; margin-top:6px; font-weight:600;}
+  .price{font-family:var(--font-display); font-size:2rem; margin:18px 0 16px; display:flex; align-items:baseline; gap:10px;}
+  .price-old{font-size:1rem; opacity:.5; text-decoration:line-through; font-weight:600;}
+  .eb-tag{display:inline-block; font-family:var(--font-display); font-size:.62rem; letter-spacing:.04em; padding:4px 10px; background:var(--void); color:var(--ice); border:1px solid var(--ice);}
+  .eb-note{font-size:.62rem; opacity:.8; font-weight:600; text-align:left;}
+  .eb-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:3px; align-self:center;}
+  .ticket-card ul{display:flex; flex-direction:column; gap:9px; font-size:.9rem; font-weight:600;}
+  .ticket-card ul li{display:flex; gap:8px; align-items:flex-start;}
+  .ticket-card ul li svg{width:16px; height:16px; flex-shrink:0; margin-top:3px; stroke:currentColor;}
+  .tc-steel{background:var(--steel-deep); color:var(--ice);}
+  .tc-green{background:var(--green); color:var(--green-deep);}
+  .tc-violet{background:var(--sulley-blue); color:var(--violet-deep);}
+  .tc-randall{background:var(--randall); color:#fff;}
+  .tc-boo{background:var(--boo); color:var(--void);}
+  .ticket-card .feat-tag{position:absolute; top:-5px; left:26px; background:var(--void); color:var(--green); font-family:var(--font-display); font-size:.68rem; padding:5px 14px; border:2px solid var(--green);}
+
+  /* faq */
+  .faq{background:var(--void); padding:80px 0 60px;}
+  .accordion{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:10px;}
+  .acc-item{background:var(--void-2); border-left:3px solid var(--green);}
+  .acc-trigger{width:100%; text-align:left; background:none; border:none; color:var(--ice); font-family:var(--font-body); font-weight:600; font-size:.98rem; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer;}
+  .acc-trigger svg{width:18px; height:18px; stroke:var(--green); flex-shrink:0; transition:transform .2s ease;}
+  .acc-item.open .acc-trigger svg{transform:rotate(180deg);}
+  .acc-panel{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .acc-panel p{padding:0 20px 18px; color:var(--muted); font-size:.92rem; font-weight:500;}
+
+  /* footer */
+  .footer{background:var(--void); border-top:1px solid var(--line); padding:34px 0;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .footer-socials{display:flex; gap:18px; font-size:.85rem; color:var(--muted);}
+
+  @media (max-width:860px){
+  .prize-others{grid-template-columns:1fr;}
+  .ticket-grid{grid-template-columns:1fr; max-width:380px;}
+  .ticket-card.featured{transform:none;}
+  .countdown{flex-wrap:wrap; justify-content:center;}
+  .loot-item{width:74px;}
+  .loot-thumb{width:74px; height:74px;}
+  .tier-gold .loot-item, .tier-violet .loot-item{width:92px;}
+  .tier-gold .loot-thumb, .tier-violet .loot-thumb{width:92px; height:92px;}
+  .format-grid{grid-template-columns:1fr;}
+  .raffle-grid{grid-template-columns:1fr;}
+  } 
+
+
+
+</style>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <img src="images/ComunidadLorcana.webp" alt="Comunidad Lorcana" style="width:28px; height:28px; object-fit:contain;">
+      <span>COMUNIDAD LORCANA</span>
+    </div>
+    <a href="#tickets" class="btn btn-primary btn-sm cut-sm">ENTRADAS</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="hero-vines" viewBox="0 0 1180 640" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g filter="url(#glow)" fill="none" stroke="#43FF76" stroke-width="3" stroke-linecap="round">
+      <path d="M0,30 C70,110 20,190 95,250 C145,295 110,360 165,415"/>
+      <ellipse cx="75" cy="140" rx="14" ry="7" transform="rotate(40 75 140)" fill="#43FF76" stroke="none"/>
+      <ellipse cx="125" cy="270" rx="12" ry="6" transform="rotate(-30 125 270)" fill="#43FF76" stroke="none"/>
+      <path d="M1180,70 C1110,140 1150,220 1080,290 C1030,340 1060,410 1000,470"/>
+      <ellipse cx="1100" cy="180" rx="14" ry="7" transform="rotate(-40 1100 180)" fill="#43FF76" stroke="none"/>
+      <ellipse cx="1040" cy="340" rx="12" ry="6" transform="rotate(35 1040 340)" fill="#43FF76" stroke="none"/>
+    </g>
+  </svg>
+  <div class="halftone" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow c-violet">SEGUNDA EDICIÓN</span>
+    <h1>Torneo Deck Masters</h1>
+    <p class="hero-sub">El torneo de Disney Lorcana de Comunidad Lorcana — un día entero de mazos, tinta y premios para llevarte a casa.</p>
+    <div class="meta-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>30 de agosto de 2026</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>09:00h</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>ARTE 9, Calle Francisco Silvela 21, Madrid</span>
+    </div>
+    <div class="countdown" aria-label="Cuenta atrás hasta el torneo">
+      <div class="cd-chip cd-green cut-sm"><span id="cd-d">00</span><label>días</label></div>
+      <div class="cd-chip cd-violet cut-sm"><span id="cd-h">00</span><label>horas</label></div>
+      <div class="cd-chip cd-gold cut-sm"><span id="cd-m">00</span><label>min</label></div>
+      <div class="cd-chip cd-outline cut-sm"><span id="cd-s">00</span><label>seg</label></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#tickets" class="btn btn-primary cut">CONSIGUE TU ENTRADA</a>
+      <a href="#prizes" class="btn btn-ghost cut">VER PREMIOS</a>
+    </div>
+  </div>
+<div class="wrap sponsors">
+  <span class="sponsors-label">Patrocinado por</span>
+  <div class="sponsor-row">
+    <img src="images/logo-arte9.webp" alt="Arte9" class="sponsor-logo logo-arte9">
+  </div>
+  <span class="sponsors-label">Con aportación de premios de Ravensburger.es</span>
+</div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="format" class="format">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow c-violet">ESTRUCTURA</span>
+      <h2>Formato del torneo</h2>
+    </div>
+    <p class="format-note">Formato Core, con el set actual.</p>
+    <div class="format-grid">
+      <article class="format-day fd-green cut">
+        <span class="format-date">09:00h - 14:30h</span>
+        <span class="format-date">16:00h - 18:30h</span>
+        <h3>Suizo BO3</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>5 rondas por la mañana</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>2 rondas después de comer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rondas de 55 min, al mejor de 3</li>
+        </ul>
+      </article>
+      <article class="format-day fd-violet cut">
+        <span class="format-date">18:30h</span>
+        <h3>Top 8 BO3</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rondas de 70 minutos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ronda final sin límite de tiempo</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+
+
+
+<section id="prizes" class="prizes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow c-green">LO QUE HAY EN JUEGO</span>
+      <h2>Premios*</h2>
+      <h3>128 jugadores</h3>
+    </div>
+
+    <div class="prize-tier tier-gold cut">
+      <div class="tier-head">
+        <span class="prize-tag">GRAN PREMIO</span>
+        <h3>Winner</h3>
+      </div>
+      <div class="loot-row">
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/PLAYMAT 2026.webp" alt="Tapete exclusivo Torneo Deck Masters 2026" style="width:100%; height:100%; object-fit:contain;"></div>
+          <span class="loot-label">Tapete exclusivo</span>
+        </div>
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/PinRuby.webp" alt="Pin DLC Logo Lorcana" style="width:100%; height:100%; object-fit:contain;"></div>
+          <span class="loot-label">Pin</span>
+        </div>
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/caja.webp" alt="Caja Set 13"><span class="loot-qty">×8</span></div>
+          <span class="loot-label">Cajas Set 13</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prize-tier tier-violet cut">
+      <div class="tier-head">
+        <h3>Runner-up</h3>
+      </div>
+      <div class="loot-row">
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/PLAYMAT 2026.webp" alt="Tapete exclusivo Torneo Deck Masters 2026" style="width:100%; height:100%; object-fit:contain;"></div>
+          <span class="loot-label">Tapete exclusivo</span>
+        </div>
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/PinRuby.webp" alt="Pin DLC Logo Lorcana" style="width:100%; height:100%; object-fit:contain;"></div>
+          <span class="loot-label">Pin DLC</span>
+        </div>
+        <div class="loot-item">
+          <div class="loot-thumb"><img src="images/caja.webp" alt="Caja Set 13"><span class="loot-qty">×4</span></div>
+          <span class="loot-label">Cajas Set 13</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prize-others">
+      <article class="prize-card pc-green cut">
+        <h3>Top 4</h3>
+        <div class="loot-row">
+          <div class="loot-item">
+            <div class="loot-thumb" style="width:120px; height:120px;"><img src="images/PLAYMAT 2026.webp" alt="Tapete exclusivo Torneo Deck Masters 2026" style="width:100%; height:100%; object-fit:contain;"></div>
+            <span class="loot-label">Tapete exclusivo</span>
+          </div>
+          <div class="loot-item">
+            <div class="loot-thumb" style="width:80px; height:80px;"><img src="images/PinRuby.webp" alt="Pin DLC Logo Lorcana" style="width:100%; height:100%; object-fit:contain;"></div>
+            <span class="loot-label">Pin DLC</span>
+          </div>
+          <div class="loot-item">
+            <div class="loot-thumb" style="width:120px; height:120px;"><img src="images/caja.webp" alt="Caja Set 13"><span class="loot-qty">×2</span></div>
+            <span class="loot-label">Caja Set 13</span>
+          </div>
+        </div>
+      </article>
+      <article class="prize-card pc-steel cut">
+        <h3>Top 8</h3>
+        <div class="loot-row">
+          <div class="loot-item">
+            <div class="loot-thumb" style="width:120px; height:120px;"><img src="images/PLAYMAT 2026.webp" alt="Tapete exclusivo Torneo Deck Masters 2026" style="width:100%; height:100%; object-fit:contain;"></div>
+            <span class="loot-label">Tapete exclusivo</span>
+          </div>
+          <div class="loot-item">
+            <div class="loot-thumb" style="width:90px; height:90px;"><img src="images/sobres.webp" alt="Sobres Set 13"><span class="loot-qty">×12</span></div>
+            <span class="loot-label">Sobres Set 13</span>
+          </div>
+        </div>
+      </article>
+      <article class="prize-card pc-muted cut">
+        <h3>Por participar</h3>
+        <div class="loot-row">
+          <div class="loot-item">
+            <div class="loot-thumb"><img src="images/sobres.webp" alt="Sobres Set 13"><span class="loot-qty">×2</span></div>
+            <span class="loot-label">Sobres Set 13</span>
+          </div>
+          <div class="loot-item">
+            <div class="loot-thumb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/></svg></div>
+            <span class="loot-label">Promo especial Set 13</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="prize-disclaimer">Premios sujetos a participación: si el número de inscritos es menor, se actualizarán de forma proporcional.</p>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="raffles" class="raffles">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow c-violet">PARA TODOS HAY ALGO</span>
+      <h2>Sorteos</h2>
+    </div>
+    <div class="raffle-grid">
+      <article class="raffle-card rf-gold cut">
+        <div class="raffle-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/></svg></div>
+        <h3>Ticket de la suerte</h3>
+        <p>Con tu entrada recibes un ticket. Sube una historia y etiquétanos — te lo cambiamos al momento por un premio sorpresa.</p>
+      </article>
+      <article class="raffle-card rf-violet cut">
+        <div class="raffle-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-7 2-7 6 0 5 3 8 7 8s7-3 7-8c0-4-3-6-7-6z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg></div>
+        <h3>Bonus disfraz</h3>
+        <p>¿Vienes tematizado? Tendrás una segunda oportunidad (reroll) canjeando tu ticket de la suerte. Recuerda que para recibir el bonus deberás traer al menos 2 accesorios.</p>
+      </article>
+      <article class="raffle-card rf-green cut">
+        <div class="raffle-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg></div>
+        <h3>Segunda oportunidad</h3>
+        <p>Entre quienes no lleguen al Top 8 sortearemos material de Lorcana y muchas más sorpresitas, para que nadie se vaya con las manos vacías.</p>
+      </article>
+    </div>
+    <p class="prize-disclaimer">Sorteos sujetos a número de participantes.</p>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="join" class="join">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow c-green">REGISTRO</span>
+      <h2>Cómo participar</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-num cut-sm" style="background:var(--green); color:var(--green-deep);">1</span>
+        <div><h4>Compra tu entrada</h4><p>Haz click en el botón entradas. Compra todas las que quieras, y en observaciones, indica tu nombre completo y el email con el que accedes a Ravensburger Play Hub. Si compras varias, escribe todos los nombres y correos. Si vas a querer algún menú mételo también al carrito.</p></div>
+      </li>
+      <li>
+        <span class="step-num cut-sm" style="background:var(--violet); color:#fff;">2</span>
+        <div><h4>Te registramos en RPH</h4><p>En cuanto recibamos tu pago, te inscribiremos en RPH con el correo proporcionado.</p></div>
+      </li>
+      <li>
+        <span class="step-num cut-sm" style="background:var(--gold); color:var(--gold-deep);">3</span>
+        <div><h4>Sube tu lista</h4><p>Tienes hasta que empiece el torneo para subirla — sabemos que habrá más de un indeciso por aquí.</p></div>
+      </li>
+      <li>
+        <span class="step-num cut-sm" style="background:var(--steel-deep); color:var(--ice);">4</span>
+        <div><h4>A disfrutar</h4><p>Coge tu mazo y disfruta del evento. ¡Mucha suerte a todos!</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="tickets" class="tickets">
+  <div class="wrap" style="width:100%;">
+    <div class="section-head">
+      <span class="eyebrow c-violet">RESERVA TU PLAZA</span>
+      <h2>Entradas + Complementos</h2>
+    </div>
+    <div class="ticket-grid">
+      <article class="ticket-card tc-green featured cut">
+        <span class="feat-tag">ENTRADA</span>
+        <h3>Wazowski</h3>
+        <p class="ticket-tag">Sólo quiero jugar.</p>
+        <div class="price"><span class="price-old">20€</span>15€
+        <span class="eb-wrap">
+          <span class="eb-tag">EARLY BIRD</span>
+          <span class="eb-note">Primeras 20 entradas</span>
+        </span>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Entrada al evento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>2 sobres por participar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Promo Set 13</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Vale canjeable por premio sorpresa</li>
+        </ul>
+        <a href="https://arte9.com/producto/entrada-early-bird-deck-masters-domingo-30-agosto-2026/" class="btn btn-card cut-sm">Comprar Early Bird</a>
+        <a href="https://arte9.com/producto/entrada-deck-masters-domingo-30-agosto-2026/" class="btn btn-card cut-sm">Comprar Normal</a>
+      </article>
+      <article class="ticket-card tc-violet cut">
+        <h3>Menú Sulley</h3>
+        <p class="ticket-tag">Para los más hambrientos.</p>
+        <div class="price">11€
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Menú de hamburguesa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye ración de patatas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye refresco a elegir</li>
+        </ul>
+        <a href="https://arte9.com/producto/menu-sulley-deck-masters-domingo-30-agosto-2026/" class="btn btn-card cut-sm">Comprar</a>
+      </article>
+      <article class="ticket-card tc-randall cut">
+        <h3>Menú Randall</h3>
+        <p class="ticket-tag">Para los que son más de picoteo.</p>
+        <div class="price">6€
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Menú de bocatines</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye 2 bocatines a elegir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye refresco a elegir</li>
+        </ul>
+        <a href="https://arte9.com/producto/menu-randall-deck-masters-domingo-30-agosto-2026/" class="btn btn-card cut-sm">Comprar</a>
+      </article>
+      <article class="ticket-card tc-boo cut">
+        <h3>Menú Boo</h3>
+        <p class="ticket-tag">Para los pizzeros.</p>
+        <div class="price">6€
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Menú de pizza</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye pizza individual a elegir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Incluye refresco a elegir</li>
+        </ul>
+        <a href="https://arte9.com/producto/menu-boo-deck-masters-domingo-30-agosto-2026/" class="btn btn-card cut-sm">Comprar</a>
+      </article>
+    </div>
+  </div>
+  </div>
+    <div style="text-align:center; margin-top:40px;">
+      <p style="font-family:var(--font-body); font-size:.95rem; color:var(--muted); margin-bottom:14px; font-weight:600;">¿Quieres saber qué opciones de menú tienes?</p>
+      <a href="#" class="btn btn-ghost cut">VER CARTA DE LA CANTINA</a>
+    </div>
+  </div>
+</section>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow c-green">DUDAS</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-trigger">¿Qué son las Early Birds?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>Las primeras 20 entradas serán a 15€. Después, subirán a 20€.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Necesito imprimir mi lista de mazo?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>No, se gestiona desde Ravensburger Play Hub. Debéis tener subida la lista antes del día del torneo.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Puedo cancelar o cambiar mi entrada?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>No se permiten devoluciones y son intransferibles. Aún así, podrás reclamar tus sobres y promo de participación.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Se puede comer allí?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>Sí, haremos una pausa de hora y media aproximadamente para comer y empezaremos de nuevo sobre las 16:00h. Los menús los tenéis arriba, en los complementos.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Cómo llego? ¿Hay aparcamiento?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>La dirección es Calle Francisco Silvela, 21, Madrid. Hay un parking de pago cerca, pero si venís en coche recomendamos venir con algo de antelación ya que suele costar encontrar aparcamiento.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Qué pasa si no se llega al mínimo de jugadores?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>Necesitamos un mínimo de 64 inscritos para que el torneo se celebre. Si no se alcanza esa cifra, os avisaremos con margen de tiempo antes de la fecha del evento y se procederá al reembolso del coste de la entrada.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-trigger">¿Necesitáis contactarnos?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><p>Hacedlo al correo comunidadlorcana@gmail.com.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand">
+      <img src="images/ComunidadLorcana.webp" alt="Comunidad Lorcana" style="width:28px; height:28px; object-fit:contain;">
+      <span style="font-family:var(--font-display); font-size:.8rem;">COMUNIDAD LORCANA</span>
+    </div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/comunidadlorcana/" target="_blank" rel="noopener">Instagram</a><a href="https://www.twitch.tv/comunidadlorcana" target="_blank" rel="noopener">Twitch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const target = new Date('2026-08-29T09:00:00');
+  function tick(){
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff/86400000); diff-=d*86400000;
+    const h = Math.floor(diff/3600000); diff-=h*3600000;
+    const m = Math.floor(diff/60000); diff-=m*60000;
+    const s = Math.floor(diff/1000);
+    document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+
+  document.querySelectorAll('.acc-trigger').forEach(btn=>{
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const panel = item.querySelector('.acc-panel');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.acc-panel').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
